@@ -4,7 +4,8 @@ public class RDAccount extends Account {
 
 	public RDAccount(int tenure,float principal) {
 
-		
+		this.tenure=tenure;
+		this.principal=principal;
 
 	}
 
@@ -20,16 +21,12 @@ public class RDAccount extends Account {
 
 	public float calculateInterst() {
 
-		tenure=tenure/12;
-
-		float interst = -1;
-
-		for(int i=tenure;i>0;i--) {
-
-			interst=(float) (principal*(Math.pow((1+rateOfInterst/4), 4*i)-1));
+		int months=tenure*12;
+		float r=rateOfInterst/100;
+		float interest=(principal * months *(months + 1)/2)*(r/12);
+		return interest;
 
 		}
 
-		return interst;
+	
 	}
-}
